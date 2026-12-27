@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お誕生日おめでとうございます 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    background: #fbf5ef;
+    color: #66504d;
+    font-family: 'Noto Serif JP', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 25px 0;
+}
+
+.card {
+    width: 90%;
+    max-width: 650px;
+    padding: 45px 28px;
+    text-align: center;
+    background: #fffdf9;
+    border: 1px solid #eadbd3;
+    box-shadow: 0 15px 50px #b99d8c20;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: #b9878d;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.flower {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 38px);
+    color: #a16f78;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.subtitle {
+    color: #a58e86;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.line {
+    height: 1px;
+    width: 55px;
+    background: #d9a9ad;
+    margin: 25px auto;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 2.5;
+    margin: 20px auto;
+}
+
+.translation {
+    color: #a18d85;
+    font-size: 13px;
+    line-height: 2;
+}
+
+button {
+    background: #b9878d;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    margin-top: 30px;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #966b72;
+    transform: translateY(-3px);
+}
+
+#surprise {
+    display: none;
+    animation: appear 1s ease;
+}
+
+.signature {
+    color: #b9878d;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    color: #e7b3bd;
+    opacity: .65;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="eyebrow">A DAY AS BEAUTIFUL AS YOU</div>
+
+    <div class="flower">🌸</div>
+
+    <h1>お誕生日<br>おめでとうございます</h1>
+
+    <div class="subtitle">HAPPY BIRTHDAY</div>
+
+    <div class="line"></div>
+
+    <p class="message">
+        今日という特別な日が、<br>
+        笑顔と幸せでいっぱいになりますように。
+    </p>
+
+    <p class="translation">
+        May this special day bring you<br>
+        endless happiness, warmth and smiles.
+    </p>
+
+    <button onclick="showSurprise()">
+        心を込めたメッセージを見る ♡
+    </button>
+
+    <div id="surprise">
+
+        <div class="line"></div>
+
+        <div class="flower">💐</div>
+
+        <p class="message">
+            いつも温かく優しく接してくださり、<br>
+            本当にありがとうございます。<br><br>
+
+            これからの一年が、健康と幸せに恵まれた<br>
+            素晴らしい一年になりますように。<br><br>
+
+            いつまでも素敵な笑顔でいてください。
+        </p>
+
+        <p class="translation">
+            Thank you for always being so warm and kind.<br><br>
+            Wishing you a wonderful year filled with<br>
+            good health, happiness and beautiful memories.<br><br>
+            May your smile always shine!
+        </p>
+
+        <div class="line"></div>
+
+        <div class="flower">🌷</div>
+
+        <p class="message">
+            あなたにとって、<br>
+            毎日が幸せでありますように。
+        </p>
+
+        <p class="translation">
+            Wishing you happiness, today and always.
+        </p>
+
+        <div class="signature">
+            WITH LOVE & GRATITUDE ♡
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showSurprise() {
+    const surprise = document.getElementById("surprise");
+    surprise.style.display = "block";
+    document.querySelector("button").style.display = "none";
+
+    setTimeout(() => {
+        surprise.scrollIntoView({
+            behavior: "smooth",
+            block: "end"
+        });
+    }, 100);
+}
+
+// Falling sakura petals
+for (let i = 0; i < 22; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = "✿";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 12) + "px";
+    petal.style.animationDuration = (7 + Math.random() * 8) + "s";
+    petal.style.animationDelay = Math.random() * 10 + "s";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
